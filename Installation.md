@@ -4,5 +4,5 @@
     * Go to the `Installations` pane in the Minecraft Launcher, find your Forge installation, click the 3 dots and chose `edit`.
     * Scroll down until you see `Game Directory`, click browse, and set it to the new folder you created.
 3. Create a folder called `mods` in the game directory you created.
-4. Install playerinfo (here)[https://github.com/PepperLola/playerinfo/releases/latest] (not `playerinfo-[version]-sources.jar`) and put it in your mods folder.
+4. Install playerinfo [here](https://github.com/PepperLola/playerinfo/releases/latest) (not `playerinfo-[version]-sources.jar`) and put it in your mods folder.
 5. Start Forge!
