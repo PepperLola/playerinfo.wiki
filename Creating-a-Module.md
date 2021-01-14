@@ -1,0 +1,15 @@
+# Creating a Module
+
+## Prerequisites
+You should have a Java IDE (such as IntelliJ IDEA or Eclipse) installed. You should also make a fork of this repository and clone that fork locally. That is what you'll edit in order to add the module.
+
+## Creating the Module
+
+### Think of a Module
+Before creating the module, make sure it's both something that people might actually want to use, as well as something that is allowed on all servers (primarily Hypixel though, because that's what this client is intended for). If it's a common module in most mainstream PvP clients, it's probably okay to add. This would include modules like ToggleSprint and Perspective Mod. They seem like they *could* be cheats (although newer Minecraft versions let you choose to toggle sprint), but they're included in practically all popular PvP clients. Other modules like a ping and FPS widget are most definitely not cheats. Make sure you check whether or not something would be allowed on a server (preferably Hypixel) before adding it.
+
+### Create the Class
+1. Decide which category the module falls in. For example, something that displays information on the GUI (like ping, FPS, CPS, etc.) would be in the GUI category. Something like ToggleSprint would be under movement. Freelook/perspective mod would be in util.
+2. Name the module something like `<module name>Mod`. For example, ToggleSprint would be `ToggleSprintMod`, ping display mod would be `PingMod`, etc. Be sure to use [Pascal Case](https://techterms.com/definition/pascalcase) (or Upper Camel Case; the first letter of each word, including the first word, is capitalized). This is just a naming convention for Java classes, and is something you should do when naming any class in Java.
+3. Make the module class extend `Module`. This means that the line declaring the class should look something like `public class <module name>Mod extends Module {...probably nothing but new lines at the moment...}`
+4. Create a constructor for the module. The constructor should include no parameters, but your `super()` call should pass on the module's id, name, description, type (using the `ModuleType` enum), options GUI and widget. Make sure everything has proper capitalization. The id should be camelCase (same as Pascal Case but the first letter of only the **first** word isn't capital). The name and description should have proper capitalization (at the beginning of sentences, acronyms such as FPS, CPS, etc.). The type should be the same as the folder you put the module in (GUI, misc, util, movement, etc.). If you *really* think that your module doesn't fit any of those categories, you can create your own package and entry in `ModuleType` and use those. However, if it can fit in one of the categories, you should use that. The options GUI should be either a `CustomGuiScreen` if you have one or null if you don't. The widget should also be either a `GuiIngameWidget` or null. More on creating those later.
