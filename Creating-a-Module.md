@@ -27,3 +27,11 @@ This just stores whether or not the module is enabled to the config when you tog
 
 ### Giving the Module Functionality
 All of the modules are registered with the Forge event bus when the mod loads (provided they're in the modules map, so be sure you followed step 8 of the previous section). This means you can subscribe to the event bus and listen for specific events. This is what gives most modules their functionality.
+1. Think about what you want the module to do, and then find an event that would best let you do that. For example, if your module is intended to manipulate or change chat messages, you'd probably want to use the `ClientChatReceivedEvent`. In the Reach Display Mod, we use the `AttackEntityEvent`, because your reach is calculated when you hit an entity.
+2. To listen to the event, create a method with the event as a parameter, and add the `@SubscribeEvent` annotation. Refer to other modules for examples.
+3. If you don't know exactly how to go about doing what you're trying to do, it might be helpful to look in the event class that you're using in order to figure out which things you can use. Ctrl + click on the event class name to do that.
+
+**Note:** Try not to change anything that would conflict with other modules. This could include completely modifying things like chat messages. For example, if you made it so that chat messages didn't show up in the way they normally do (`<player> message`) or the way they do on specific servers, that could affect the way other modules that also modify the chat parse the messages. It's completely fine if they're small changes like the text replacement mod, but try to take into account how your module affects or could affect others before you submit a pull request.
+
+## Final Steps
+Be sure to **test your module** and try to fix any issues with it **before submitting a pull request**. It's alright if modules have issues after a they're merged, but only because we're working on a very small scale at the moment. It would be best to avoid having to debug the issue and trace it back to a specific commit, so it would be appreciated if you could make sure your module doesn't have any issues before you submit the pull request.
